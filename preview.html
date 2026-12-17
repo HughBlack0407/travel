@@ -2,30 +2,22 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#202c31;background:#faf9f4;font:15px/1.6 Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;--a:#a23720;--l:#22364124}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:8px 13px;border-radius:6px}button:hover{background:#8882}button.on,.solid{background:var(--a);color:white}body>nav{display:flex;justify-content:center;background:#1b2027;color:#ddd;gap:6px;padding:9px;font-size:13px}nav button.on{background:#fff;color:#111}main{width:min(1190px,91%);margin:auto;padding-bottom:50px}header,.row,.tabs,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:21px 0}strong,h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;margin:0;line-height:1.25}strong{font-size:28px;white-space:nowrap}small,.tag{font:12px/1.6 Arial,sans-serif;letter-spacing:1.6px}small{color:#697578}h2{font-size:26px}h1{font-size:clamp(34px,4vw,58px)}.hero{position:relative;background:#133947;color:#fff;overflow:hidden}.hero svg{display:block;width:100%;height:clamp(360px,33vw,455px)}.intro{position:absolute;inset:0;padding:5%;background:linear-gradient(90deg,#092632d9,transparent 70%);display:flex;align-items:start;justify-content:center}.intro>div{margin:auto 0}.intro h1{font-size:clamp(45px,6vw,82px);margin:16px 0}.intro p{font:20px serif;letter-spacing:3px}.intro button{margin-top:15px;background:#fcf8ee;color:#193e48;border-radius:0;padding:12px 23px}.days{display:flex;overflow:auto;gap:6px;margin:22px 0}.days button{flex:1;white-space:nowrap;border:1px solid var(--l);padding:11px}.days span{margin-right:10px;font:12px Georgia}.A .days button{border:none;border-bottom:1px solid;border-radius:0}.A .days .on{background:none;color:var(--a);border-bottom:3px solid}.split{display:grid;grid-template-columns:1fr 1fr;gap:5%}.place{border-top:1px solid var(--l);padding:14px 0;display:flex;align-items:center;gap:15px}.place time{color:var(--a);font:italic 21px Georgia;min-width:65px}.place b{font-size:17px}.place a{margin-left:auto;text-decoration:none;color:var(--a)}.lead{line-height:2;color:#546063;max-width:470px}.tag{color:var(--a);display:block;margin:0 0 12px}.B{--a:#126554;background:#f4f7f6}.B h1,.B h2,.B strong{font-family:inherit}.B .split{grid-template-columns:40% 1fr;gap:20px}.B .place{padding:19px 0}.B .place time{font:600 16px Arial}.B .place:before{content:attr(data-i);border-radius:50%;background:var(--a);color:white;width:27px;text-align:center;font:bold 14px/27px Arial}.panel{padding:26px;background:white;border:1px solid var(--l);border-radius:16px}.map{position:relative;border-radius:16px;background:#baddf2;overflow:hidden}.map svg{width:100%;height:100%;position:absolute}.map label{position:absolute;bottom:14px;left:15px;background:#fffe;padding:6px 10px;border-radius:8px;font-size:12px}.C{background:#f5f0e6;--a:#304faf}.C main{max-width:1080px}.C header{border-bottom:3px double;margin-bottom:24px}.C h1{font-weight:400}.C .days{margin:12px 0}.C .days button{border:0;border-radius:0}.C .split{grid-template-columns:1.2fr 1fr}.C .place{border-top:1px solid #465ea337}.C .panel{background:#fcfaf4;border-radius:0;box-shadow:4px 5px 0 #dfdacd;transform:rotate(-.65deg)}.line{padding:11px 0;border-bottom:1px solid var(--l)}input{background:transparent;border:0;border-bottom:1px dashed #899395;min-width:0;padding:5px;width:100%}input:focus{outline:1px solid var(--a)}input[type=number]{width:100px;text-align:right}input[type=checkbox]{width:18px;height:18px;accent-color:var(--a);flex-shrink:0}input:checked+input{text-decoration:line-through;color:#929695}.money{font:32px Georgia;color:var(--a)}.title{padding:22px 0;border-top:1px solid var(--l)}.tabs{gap:2px;font-size:14px}.mini{font-size:13px;color:var(--a)}footer{margin-top:32px;border-top:1px solid var(--l);padding-top:14px;color:#687477;font-size:12px}
 @media(max-width:800px){header{flex-wrap:wrap;padding:13px 0}.tabs{width:100%;justify-content:space-between}.tabs button,nav button{padding:7px;font-size:13px}.split,.B .split,.C .split{grid-template-columns:1fr;gap:22px}.map{height:340px}.panel{padding:17px}.days span{display:none}.days button{padding:9px 5px;font-size:13px}.hero svg{height:312px;position:relative;left:-12%;width:128%}.hero svg{transform:translateX(-11%)}.hero{background:#193e48}.intro p{font-size:16px}.row{flex-wrap:wrap}strong{font-size:23px}.place{gap:8px}.place b{font-size:15px}.C .panel{transform:none}.tag{margin-bottom:6px}.title{padding:14px 0}h2{font-size:23px}}
-body{border-top:4px solid #126554}.map{min-height:410px;background:#e0e9e7}.map iframe,#canvas{width:100%;height:100%;border:0;position:absolute;inset:0}.place button{text-align:left;padding:4px;font-weight:bold}.place.active{background:#e7f5ef}.place a{font-size:12px;white-space:nowrap}.info{padding:12px 0;color:#435d57;font-size:13px}.route{display:flex;align-items:center;gap:8px;flex-wrap:wrap}dialog{max-width:min(430px,94%);border:none;border-radius:18px;padding:24px}dialog::backdrop{background:#15292799}dialog input{margin:8px 0 16px}.days button.on{background:#126554}.B .split{grid-template-columns:minmax(370px,39%) 1fr}.pin{border-radius:50%;background:#126554;color:white;border:2px solid white;width:32px;text-align:center;font: bold 16px/28px Arial}.mini{padding:8px} @media(max-width:800px){.B .split{display:flex;flex-direction:column}.map{min-height:320px;order:-1}.B .place{padding:11px 0}.B .place time{min-width:44px;font-size:14px}.place button{font-size:14px}.B h1{font-size:28px}.days{margin:10px 0}.B .panel{padding:15px}.title{padding-bottom:4px}}</style>
-<main><header><strong>沿途　<small>HUGH / TRAVEL NOTES</small></strong><div class=tabs id=tabs></div></header><div id=app></div><footer><span id=saved>编辑仅保存在本浏览器</span>　·　金额为两人示例预算　·　个人测试版</footer></main><dialog id=auth><h2>连接高德地图</h2><p>仅供个人短时测试。请核对地址为 hughblack0407.github.io，使用高德控制台的 Travel-JS。凭据仅供本页高德 SDK 使用，刷新后需重新连接。请在可信设备上操作。</p><label>Web 端 Key<input id=api type=password autocomplete=off></label><label>安全密钥（安全码）<input id=code type=password autocomplete=off></label><div id=err></div><button onclick="$('auth').close()">取消</button><button class=solid onclick="connect()">连接并定位</button></dialog>
-<template id=sea><svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id=s x2="0" y2="1"><stop stop-color="#507d99"/><stop offset=".54" stop-color="#f7ceb0"/><stop offset=".99" stop-color="#fff3c2"/></linearGradient><linearGradient id=w x2=".2" y2="1"><stop stop-color="#71a3ac"/><stop offset="1" stop-color="#103e51"/></linearGradient><filter id=grain><feTurbulence baseFrequency=".49" numOctaves="3" stitchTiles="stitch"/></filter></defs>
-<rect width="1200" height="440" fill="url(#s)"/><circle cx="720" cy="185" r="59" fill="#fff3cd"/><path fill="#897778" opacity=".32" d="M0 218L212 171 374 222 565 246 840 238 970 190 1044 202 1200 148V280H0Z"/><path fill="#38586a" opacity=".6" d="M0 189L400 234 573 251 812 245 1011 222 1200 184V280H0Z"/><path fill="url(#w)" d="M0 250H1200V440H0Z"/><g id=waves></g>
-<path fill="#284755" d="M750 354L798 332 839 330 854 306 889 313 926 297 991 302 1050 259 1200 229V440H540Z"/>
-<g transform="translate(873 137)"><path d="M-14 40H14L26 173H-26Z" fill="#fff4d8"/><path fill="#99a6a2" d="M2 40H14L26 173H6Z"/><path fill="#b74932" d="M-16 66H16L18 89H-18ZM-21 116H21L23 140H-23Z"/><path fill="#1c3440" d="M-21 37H21V44H-21ZM-16 13L0 1 16 13ZM-12 13H12V35H-12ZM-5 152H5V173H-5Z"/><path stroke="#263b46" fill="none" stroke-width="2" d="M0 4V-10M-20 39V26H20V39M-15 37V26M15 37V26"/><path fill="#ffe4a8" d="M-9 15H-1V28H-9ZM2 15H8V28H2Z"/></g>
-<path fill="#122e3a" d="M466 440L603 409 635 386 678 388 780 345 829 350 917 311 980 326 1045 286 1114 304 1200 260V440Z"/><path fill="#091f2b" d="M754 440L855 388 932 391 1007 349 1094 356 1200 291V440Z"/><path d="M611 108q12-5 22 5 6-14 22-12m-63 30q8-3 16 4 4-9 15-9m133-47q9-4 17 3 6-11 16-9" stroke="#244555" fill="none" stroke-width="3"/><rect width="100%" height="100%" filter="url(#grain)" opacity=".16"/></svg></template>
-<script>
-const dates=['12.30','12.31','01.01','01.02','01.03','01.04'],days=[
-['金梦海湾的第一场晚霞','放好行李，沿沙滩走到天色暗下来。到得晚就直接去吃鲅鱼水饺，把海边散步留给返程那天。','16:00 金梦海湾','17:30 秦皇小巷','19:30 茂业天地'],
-['在阿那亚等天黑亮灯','提前确认入园凭证和夜间返程。若没有预约到，去老虎石看日落，再吃一顿铁锅炖。','11:30 阿那亚黄金海岸','13:00 孤独图书馆','14:30 阿那亚礼堂','16:30 六期文创街区'],
-['在鸽子窝迎接新年','日出预计在 07:24，提前半小时找好位置。早饭后回去补觉，下午再去浅水湾看海鸥。','06:40 鸽子窝公园','13:30 浅水湾浴场','16:00 老虎石海上公园'],
-['沿旧铁轨走到港口','留两小时看旧码头和吊机，午后进玻璃博物馆暖暖身。海风大就省去最后一站。','11:00 西港花园','14:00 秦皇岛市玻璃博物馆','15:40 海天一色'],
-['长城在这里入海','登澄海楼，沿岸看入海石城。午餐去古城里吃浑锅，下午再登关楼。','09:30 老龙头','12:00 山海关古城','13:30 天下第一关'],
-['留一个没有闹钟的早晨','把最后一个早晨留给海滩。遇到雨雪，提前去车站。','09:00 金梦海湾','12:00 秦皇岛站']]
-let mode=1,page=0,d=0,stays=['海港区 · 金梦海湾','北戴河 · 鸽子窝','北戴河 · 鸽子窝','海港区 · 金梦海湾','海港区 · 金梦海湾'],cost=[2400,1200,1000,400,400,600],tasks=[['确认往返车票',false],['预约阿那亚入园',false],['查云量和景区开放时间',false],['带好手套、围巾和充电宝',false]]
+body{border-top:4px solid #126554}.map{min-height:410px;background:#e0e9e7}.map iframe,#canvas{width:100%;height:100%;border:0;position:absolute;inset:0}.place button{text-align:left;padding:4px;font-weight:bold}.place.active{background:#e7f5ef}.place a{font-size:12px;white-space:nowrap}.info{padding:12px 0;color:#435d57;font-size:13px}.route{display:flex;align-items:center;gap:8px;flex-wrap:wrap}dialog{max-width:min(430px,94%);border:none;border-radius:18px;padding:24px}dialog::backdrop{background:#15292799}dialog input{margin:8px 0 16px}.days button.on{background:#126554}.B .split{grid-template-columns:minmax(370px,39%) 1fr}.pin{border-radius:50%;background:#126554;color:white;border:2px solid white;width:32px;text-align:center;font: bold 16px/28px Arial}.mini{padding:8px} @media(max-width:800px){.B .split{display:flex;flex-direction:column}.map{min-height:320px;order:-1}.B .place{padding:11px 0}.B .place time{min-width:44px;font-size:14px}.place button{font-size:14px}.B h1{font-size:28px}.days{margin:10px 0}.B .panel{padding:15px}.title{padding-bottom:4px}}</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+.days{flex-wrap:wrap}.days button{min-width:68px;border-top:4px solid var(--c)}.summary{width:100%;display:block;text-align:left;padding:14px 10px;border-bottom:1px solid var(--l);border-left:4px solid var(--c);margin-bottom:6px}.summary b{display:block;font-size:17px}.B .panel{padding:16px}.map{position:sticky;top:12px;height:clamp(490px,73vh,800px)}.map label{position:static}.route{margin-bottom:14px}.stop{padding:14px 0;border-bottom:1px solid var(--l)}.stop button{padding:4px 7px}.stop select{max-width:100%;padding:5px;border:1px solid #ddd;background:white}.stop input{font-size:15px}.dot{background:var(--c);color:white;border:2px solid white;box-shadow:0 2px 5px #1235;width:30px;height:30px;border-radius:50%;text-align:center;font:bold 13px/26px Arial}.hotel{border-radius:6px;background:#192e3e}.details{font-size:13px;color:#506164}.B .split{align-items:start}.map a{color:#185d78}#canvas{inset:0}.map .leaflet-pane svg{width:initial;height:initial}.map .leaflet-container{font-size:12px}.map .leaflet-control a{padding:0}.map .leaflet-marker-icon{background:none;border:0}.map .leaflet-control-attribution{font-size:10px}.map .leaflet-control-attribution svg{display:none}#status{max-width:100%}@media(max-width:800px){.B .split>*{width:100%}.map{position:relative;top:auto;height:350px}.days button{min-width:23%;padding:6px}.days{margin:8px 0}.info{padding:3px}.route{margin-bottom:5px}}
+</style><main><header><strong>沿途　<small>HUGH / TRAVEL NOTES</small></strong><div class=tabs id=tabs></div></header><div id=app></div><footer><span id=saved>编辑仅保存在本浏览器</span>　·　金额为两人示例预算　·　个人测试版</footer></main><dialog id=auth><h2>连接高德地图</h2><p>仅供个人短时测试。请核对地址为 hughblack0407.github.io，使用高德控制台的 Travel-JS。凭据仅供本页高德 SDK 使用，刷新后需重新连接。请在可信设备上操作。</p><label>Web 端 Key<input id=api type=password autocomplete=off></label><label>安全密钥（安全码）<input id=code type=password autocomplete=off></label><div id=err></div><button onclick="$('auth').close()">取消</button><button class=solid onclick="connect()">连接并定位</button></dialog><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script>
+const dates=['12.30','12.31','01.01','01.02','01.03','01.04'],colors=['#016957','#ae5126','#335ba6','#924878','#745421','#06798a']
+const titles=['北戴河 · 抵达海边','阿那亚 · 留一整个下午','北戴河 · 日出与海鸥','海港区 · 老码头与晚餐','山海关 · 从海边到古城','海港区 · 从容返程']
+const notes=['按秦皇岛站抵达安排。先去酒店放行李，天黑就直接吃饭。','提前核实接驳点与入园资格。车只到园外，园内走路或搭接驳。晚饭后回北戴河。','日出后回酒店补觉。下午看风力决定是否去浅水湾。','今天换一次酒店。先寄存行李，再去西港花园。金梦海湾放在返程早上，避免往返。','老龙头后去古城午餐，再步行登关楼。结束后回海港区。','车次早可删掉海边散步，直接从酒店去车站。']
+const db=[
+['秦皇岛站',119.591872,39.965523],['老虎石海上公园·中海滩',119.489883,39.813067],['阿那亚西2门',119.307273,39.648583],['孤独图书馆',119.3231,39.6575],['阿那亚礼堂',119.322481,39.654939],['鸽子窝公园',119.526688,39.836216],['浅水湾浴场（野生动物园对面）',119.526607,39.85565],['西港花园公交站',119.618313,39.91441],['秦皇小巷',119.560985,39.911325],['老龙头景区',119.797255,39.968241],['山海关古城',119.762287,40.009984],['天下第一关',119.760042,40.01084],['金梦海湾浴场',119.544292,39.894544]]
+const initial=[[[0,'抵达'],[-1,'入住'],[1,'傍晚'],[-1,'返回']], [[-1,'出发'],[2,'11:30'],[3,'13:00',1],[4,'14:30',1],[2,'晚餐后',1],[-1,'返回']], [[-1,'出发'],[5,'06:40'],[-1,'休息'],[6,'14:00'],[-1,'返回']], [[-1,'退房'],[-2,'寄存'],[7,'13:00'],[8,'17:30'],[-2,'返回']], [[-2,'出发'],[9,'09:30'],[10,'12:00'],[11,'14:00',1],[-2,'返回']], [[-2,'出发'],[12,'09:00'],[-2,'取行李'],[0,'返程']]]
+let mode=1,page=0,d=-1,stays=['北戴河 · 鸽子窝','北戴河 · 鸽子窝','北戴河 · 鸽子窝','海港区 · 金梦海湾','海港区 · 金梦海湾'],cost=[2400,1200,1000,400,400,600],tasks=[['确认往返车票',false],['预约阿那亚入园',false],['查云量和景区开放时间',false],['带好手套、围巾和充电宝',false]]
 const $=x=>document.getElementById(x),money=()=>cost.reduce((a,b)=>a+b,0),esc=x=>x.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-
-
 const buttons=(arr,n,key)=>arr.map((t,i)=>'<button class="'+(i===n?'on':'')+'" onclick="'+key+'='+i+';draw()">'+t+'</button>').join('')
-const slot='yantu.qhd.beta.1';let seq=0,m,driver,markers=[],cache={},busy=false
-try{let z=JSON.parse(localStorage.getItem(slot));if(z){stays=z.stays;cost=z.cost;tasks=z.tasks}}catch{}
-function save(){try{localStorage.setItem(slot,JSON.stringify({stays,cost,tasks}));$('saved').textContent='已保存到当前浏览器'}catch{$('saved').textContent='无法保存，请允许浏览器本地存储'}}
+let plan=structuredClone(initial),chosen={},m,seq=0,busy=false,marks=[],layers=[],active=[],cache={},stats={}
+const slot='yantu.qhd.slow2',old='yantu.qhd.beta.1'
+try{let z=JSON.parse(localStorage.getItem(slot)||localStorage.getItem(old));if(z){stays=z.stays;cost=z.cost;tasks=z.tasks;if(z.plan){plan=z.plan;chosen=z.chosen}else if(stays[0]==='海港区 · 金梦海湾')stays[0]='北戴河 · 鸽子窝'}}catch{}
+function save(){try{localStorage.setItem(slot,JSON.stringify({stays,cost,tasks,plan,chosen}));$('saved').textContent='已保存到当前浏览器'}catch{$('saved').textContent='无法保存，请允许浏览器本地存储'}}
 function map(){return '<div class=map id=mapbox><div id=canvas></div></div>'}
 function message(t){if($('status'))$('status').textContent=t}
 function connect(){
@@ -34,51 +26,71 @@ if(location.hostname!=='hughblack0407.github.io'||location.protocol!=='https:')r
 if(![key,code].every(s=>/^[a-f0-9]{32}$/i.test(s)))return $('err').textContent='请检查两项是否均为 32 位'
 $('auth').close();$('api').value=$('code').value='';busy=true
 window._AMapSecurityConfig={securityJsCode:code}
-const s=document.createElement('script');s.src='https://webapi.amap.com/maps?v=2.0&key='+key+'&plugin=AMap.PlaceSearch,AMap.Driving,AMap.Scale,AMap.ToolBar';s.onload=()=>{busy=false;if(window.AMap?.Map)draw();else message('高德验证失败，请核对密钥并刷新')};s.onerror=()=>{busy=false;message('高德服务未加载，请检查网络后重试')};document.head.append(s);message('正在连接高德…')}
-function focusAt(i){
-if(!m||!markers[i]){if(!m&&!busy)$('auth').showModal();else message('此站暂未定位，可点击右侧高德链接核对');return}
-document.querySelectorAll('.place').forEach((e,j)=>e.classList.toggle('active',j===i));m.setZoomAndCenter(15,markers[i].getPosition());message('高德搜索结果 · '+markers[i].getTitle());$('canvas').scrollIntoView({block:'nearest'})}
-function renderMap(pts){
-let n=seq
-if(!window.AMap?.Map){
-const boxes=['119.522,39.875,119.619,39.952','119.313,39.674,119.375,39.730','119.465,39.807,119.572,39.887','119.567,39.882,119.665,39.957','119.735,39.946,119.827,40.037','119.505,39.871,119.654,39.998']
-$('canvas').innerHTML='<iframe title="当日区域实景底图" src="https://www.openstreetmap.org/export/embed.html?bbox='+boxes[d]+'&amp;layer=mapnik"></iframe>'
-message(busy?'正在连接高德…':'OpenStreetMap 区域底图 · 连接高德后显示站点和驾车路线。若底图加载慢，仍可点击各站的高德链接。');return}
-try{
-m=new AMap.Map('canvas',{center:[119.55,39.90],zoom:10,resizeEnable:true});m.addControl(new AMap.Scale());m.addControl(new AMap.ToolBar())
-let search=new AMap.PlaceSearch({city:'秦皇岛',citylimit:true,pageSize:1}),i=0
-message('正在定位景点…')
-let timeout=setTimeout(()=>{if(n===seq)message('高德响应较慢，请检查网络、域名或配额')},15000)
-function next(){
-if(n!==seq)return
-if(i===pts.length){
-clearTimeout(timeout);let valid=markers.filter(Boolean);if(valid.length)m.setFitView(valid,false,[45,45,45,45])
-if(valid.length!==pts.length)return message('已定位 '+valid.length+' / '+pts.length+' 站，缺少站点时不规划路线。')
-driver=new AMap.Driving({map:m,hideMarkers:true});let loc=valid.map(x=>x.getPosition())
-message('正在规划驾车路线…')
-driver.search(loc[0],loc[loc.length-1],{waypoints:loc.slice(1,-1)},(s,r)=>{if(n!==seq)return;let q=r?.routes?.[0];message(q?'驾车约 '+(q.distance/1000).toFixed(1)+' 公里 · '+Math.ceil(q.time/60)+' 分钟（不含游玩）':'路线暂不可用，已保留景点标记')});return}
-let j=i++,title=pts[j].slice(6)
-function mark(p){if(n!==seq)return;if(p?.location){cache[title]=p;markers[j]=new AMap.Marker({map:m,position:p.location,title:p.name,content:'<div class=pin>'+(j+1)+'</div>',offset:new AMap.Pixel(-16,-16)});markers[j].on('click',()=>focusAt(j))}next()}
-if(cache[title])mark(cache[title]);else search.search(title,(s,r)=>mark(r?.poiList?.pois?.[0]))
-}next()
-}catch{message('高德地图初始化失败，请刷新并核对 Web 端凭据。')}}
-
-
-
+const s=document.createElement('script');s.src='https://webapi.amap.com/maps?v=2.0&key='+key+'&plugin=AMap.PlaceSearch,AMap.Driving,AMap.Walking,AMap.Scale,AMap.ToolBar';s.onload=()=>{busy=false;if(window.AMap?.Map)draw();else message('高德验证失败，请核对密钥并刷新')};s.onerror=()=>{busy=false;message('高德服务未加载，请检查网络后重试')};document.head.append(s);message('正在连接高德…')}
 function list(){return '<div class=panel><div class=row><h2>出发前核对</h2><b id=count>'+tasks.filter(t=>t[1]).length+' / '+tasks.length+'</b></div>'+tasks.map(([t,c],i)=>'<div class=line><input aria-label="完成事项" type=checkbox '+(c?'checked':'')+' onchange="tasks['+i+'][1]=this.checked;draw()"><input aria-label="清单内容" value="'+esc(t)+'" oninput="tasks['+i+'][0]=this.value"><button aria-label="删除事项" onclick="tasks.splice('+i+',1);draw()">×</button></div>').join('')+'<button class=mini onclick="tasks.push([\'\',false]);draw();document.querySelectorAll(\'.line input:not([type])\')[document.querySelectorAll(\'.line input:not([type])\').length-1].focus()">＋ 新增事项</button></div>'}
+function point(j,x,i){
+let [k,t,w]=x,h=k<0,s=h?stays[k===-1?Math.min(2,j===3?2:j):j===3||j===4?3:4]:db[k][0]
+if(h&&j>0&&i===0)s=stays[j-1]
+let loc=chosen[s]||(h?(k===-1?[119.52,39.834]:[119.547,39.897]):db[k].slice(1))
+return {s,h,t,w,j,i,loc,key:k,approx:h&&!chosen[s]}}
+function change(i,delta){let a=plan[d];if(delta===0)a.splice(i,1);else a.splice(i+delta,0,a.splice(i,1)[0]);draw()}
+function pick(i){
+if(!window.AMap?.PlaceSearch)return $('auth').showModal()
+let el=$('pick'+i),p=active[i],q=$('q'+i).value.trim();if(!q)return
+el.textContent='查询中…'
+new AMap.PlaceSearch({city:'秦皇岛',citylimit:true,pageSize:6}).search(q,(s,r)=>{
+let a=r?.poiList?.pois||[];el.textContent=a.length?'点选后替换同名地点的定位':'未找到，请改用详细名称'
+a.forEach(v=>{let b=document.createElement('button');b.textContent=v.name+' · '+v.address;b.onclick=()=>{chosen[p.s]=[v.location.lng,v.location.lat,v.name];draw()};el.append(b)})})}
+function focusAt(i){let z=marks[i];if(!z)return; if(window.AMap?.Map)m.setZoomAndCenter(16,z.getPosition());else m.setView(z.getLatLng(),16);message(active[i].s+' · '+(active[i].loc[2]||active[i].loc.slice(0,2).join(', ')));$('canvas').scrollIntoView({block:'nearest'})}
+function pin(p){return '<div class="dot '+(p.h?'hotel':'')+'" style="--c:'+colors[p.j]+'">'+(p.h?'宿':d<0?'D'+(p.j+1):p.i+1)+'</div>'}
+function showMap(){
+let ga=!!window.AMap?.Map
+if(!ga&&!window.L){$('canvas').innerHTML='<iframe title="秦皇岛沿海" src="https://www.openstreetmap.org/export/embed.html?bbox=119.24,39.60,119.88,40.06&layer=mapnik"></iframe>';message('图层未加载，点连接高德查看点位。');return}
+if(ga){m=new AMap.Map('canvas',{center:[119.55,39.9],zoom:10,resizeEnable:true});m.addControl(new AMap.Scale());m.addControl(new AMap.ToolBar())}
+else{m=L.map('canvas',{attributionControl:true});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(m)}
+marks=active.map((p,i)=>{let [x,y]=p.loc
+let z=ga?new AMap.Marker({map:m,position:[x,y],title:p.s,offset:new AMap.Pixel(-15,-15),content:pin(p)}):L.marker([y-.00135,x-.00615],{icon:L.divIcon({html:pin(p),iconSize:[30,30]}),title:p.s}).addTo(m).bindTooltip(esc(p.s))
+z.on('click',()=>{if(d<0&&!p.h){d=p.j;draw()}else focusAt(i)});return z})
+if(ga)m.setFitView(marks,false,[45,45,45,45]);else m.fitBounds(L.latLngBounds(marks.map(z=>z.getLatLng())),{padding:[38,38],maxZoom:16})
+message((ga?'高德地图':'OpenStreetMap · 近似位置')+'　/　'+(d<0?'点击日期查看当天路线':'点击站名放大定位')+(active.some(p=>p.approx)?'　·　宿为区域参考点':''))
+if(ga&&d>=0)route(seq)
+}
+async function route(n){
+let km=0,sec=0,bad=0
+for(let i=1;i<active.length;i++){
+let p=active[i],a=active[i-1].loc.slice(0,2),b=p.loc.slice(0,2),k=[a,b,!!p.w].join('|')
+if(n!==seq)return
+let result=cache[k]
+if(!result)result=await new Promise(resolve=>{let timer=setTimeout(()=>resolve(null),9000);try{let service=p.w?new AMap.Walking():new AMap.Driving();service.search(new AMap.LngLat(...a),new AMap.LngLat(...b),(s,r)=>{clearTimeout(timer);resolve(r?.routes?.[0])})}catch{clearTimeout(timer);resolve(null)}})
+if(n!==seq)return
+let label=$('leg'+i)
+if(a.join()===b.join()){label.textContent="原地休息";continue}if(!result){bad++;label.textContent='未获取路线，试换入口';continue}
+cache[k]=result;km+=+result.distance;sec+=+result.time;label.textContent=(result.distance/1000).toFixed(1)+' km · '+Math.ceil(result.time/60)+' 分钟'
+let path=(result.steps||[]).flatMap(v=>v.path||[])
+if(path.length)new AMap.Polyline({map:m,path,strokeWeight:5,strokeColor:colors[d],strokeStyle:p.w?'dashed':'solid'})
+}
+$('total').textContent=(bad?'已算路段':'全日交通')+'约 '+(km/1000).toFixed(1)+' 公里 · '+Math.ceil(sec/60)+' 分钟'+(bad?'，另有 '+bad+' 段缺失':'')+(active.some(p=>p.approx)?'（含住宿区域估算）':'')
+}
+function stop(p,i){
+let movable=!p.h&&p.key!==0
+return '<div class=stop>'+(i?'<select aria-label="到达方式" onchange="plan[d]['+i+'][2]=+this.value;draw()"><option value=0>驾车</option><option value=1 '+(p.w?'selected':'')+'>步行</option></select> <span class=details id=leg'+i+'></span>':'')+'<div class=row><button onclick="focusAt('+i+')">'+(i+1)+' · '+esc(p.s)+'</button><a class=mini target=_blank rel=noreferrer href="https://uri.amap.com/marker?position='+p.loc.slice(0,2).join(',')+'&name='+encodeURIComponent(p.s)+'">高德↗</a></div><div class=details>'+esc(p.t)+'　'+(p.approx?'区域估算':esc(p.loc[2]||'参考点'))+' '+p.loc.slice(0,2).join(', ')+'</div><details><summary>核对 / 调整</summary><input id=q'+i+' value="'+esc(p.s)+'"><button onclick="pick('+i+')">高德查找入口</button><div id=pick'+i+'></div><button onclick="delete chosen[active['+i+'].s];draw()">恢复定位</button>'+(movable?((i>1?'<button onclick="change('+i+',-1)">上移</button>':'')+(i<active.length-2?'<button onclick="change('+i+',1)">下移</button>':'')+'<button onclick="change('+i+',0)">移除</button>'):'')+'</details></div>'}
+
 function draw(){
-seq++;driver?.clear();driver=null;m?.destroy();m=null;markers=[];document.body.className='B';$('tabs').innerHTML=buttons(['每日行程','住宿','预算','行前清单'],page,'page')
+seq++;if(m){if(m.removeLayer)m.remove();else m.destroy();m=null}marks=[]
+document.body.className='B';$('tabs').innerHTML=buttons(['行程地图','住宿','预算','行前清单'],page,'page')
 let title='<div class="row title"><h1>秦皇岛'+(mode===2?' / 冬日记':'')+'</h1><div>2026.12.30 — 2027.01.04　 ·　6 天 5 晚</div></div>'
-let [name,note,...pts]=days[d]
-let places=pts.map((p,i)=>'<div class=place data-i="'+(i+1)+'"><time>'+p.slice(0,5)+'</time><button onclick="focusAt('+i+')">'+p.slice(6)+'</button><a target=_blank rel=noreferrer href="https://uri.amap.com/search?city=秦皇岛&keyword='+encodeURIComponent(p.slice(6))+'">高德 ↗</a></div>').join('')
-let lead='<span class=tag>DAY 0'+(d+1)+'　 /　 '+dates[d]+'</span><h2>'+name+'</h2><p class=lead>'+note+'</p>',stay='<button class=mini onclick="page=1;draw()">'+(d===5?'返程':('住　'+esc(stays[d])))+'　↗</button>'
-let daybar='<div class=days>'+buttons(dates.map((t,i)=>'<span>0'+(i+1)+'</span>'+t),d,'d')+'</div>'
-let inner='<div class=panel>'+lead+places+stay+'</div>'+map()
 let out=title
-if(!page)out=title+daybar+'<div class=route><button class=solid onclick="if(m)m.setFitView(markers.filter(Boolean));else if(!busy)$(\'auth\').showModal()">'+(window.AMap?.Map?'查看全程':'连接高德')+'</button><span class=info id=status></span></div><div class=split>'+inner+'</div>'
+if(!page){
+let groups=plan.map((day,j)=>day.map((x,i)=>point(j,x,i)))
+active=d<0?groups.flat().filter((p,i,all)=>all.findIndex(v=>v.s===p.s)===i):groups[d]
+let opts=['全程',...dates].map((v,i)=>'<button style="--c:'+(colors[i-1]||'#192e3e')+'" class="'+(d===i-1?'on':'')+'" onclick="d='+(i-1)+';draw()">'+v+'</button>').join('')
+let panel=d<0?'<h2>沿海慢行</h2><p>北戴河 3 晚 → 海港区 2 晚</p>'+groups.map((g,j)=>'<button class=summary style="--c:'+colors[j]+'" onclick="d='+j+';draw()"><b>'+dates[j]+'　'+titles[j]+'</b>'+g.filter(p=>!p.h).map(p=>esc(p.s)).join(' → ')+'</button>').join(''):'<h2>'+titles[d]+'</h2><p>'+notes[d]+'</p><b id=total>连接高德后按路段估算交通</b>'+active.map(stop).join('')+'<button onclick="plan[d]=structuredClone(initial[d]);draw()">恢复当天安排</button>'
+out+='<div class=days>'+opts+'</div><div class=route><button class=solid onclick="if(m&&window.AMap?.Map)m.setFitView(marks);else if(!busy)$(\'auth\').showModal()">'+(window.AMap?.Map?'显示全部点位':'连接高德')+'</button><span id=status></span></div><div class=split><div class=panel>'+panel+'</div>'+map()+'</div><p class=details>点位仅供行程规划。住宿先填写具体酒店，再在当天「核对 / 调整」中选择地址。阿那亚西 2 门为参考点，请按访客通知调整。时间为建议时段，调整顺序后不会自动重排。</p>'
+}
 if(page===1)out+='<div class=split><div><span class=tag>STAYS / 05 NIGHTS</span><h2>今晚住哪里？</h2><p>逐晚填写住宿地点，行程中的住宿信息会一起更新。</p></div><div class=panel>'+stays.map((v,i)=>'<label class=line>'+dates[i]+'<input value="'+esc(v)+'" oninput="stays['+i+']=this.value"></label>').join('')+'</div></div>'
 if(page===2)out+='<div class=split><div><span class=tag>TRIP BUDGET / CNY</span><h2>两人总预算</h2><p class=money id=sum>¥ '+money().toLocaleString()+'</p>人均 ¥ <b id=avg>'+(money()/2).toLocaleString()+'</b></div><div class=panel>'+['往返交通','住宿','餐饮','市内交通','景点门票','其他'].map((t,i)=>'<label class=line>'+t+'<input type=number min=0 value="'+cost[i]+'" oninput="cost['+i+']=Math.max(0,+this.value);if(+this.value<0)this.value=0;document.getElementById(\'sum\').textContent=\'¥ \'+money().toLocaleString();document.getElementById(\'avg\').textContent=(money()/2).toLocaleString()"></label>').join('')+'</div></div>'
 if(page===3)out+='<div style="max-width:660px;margin:20px auto">'+list()+'</div>'
-$('app').innerHTML=out;if(!page)renderMap(pts);save()}
+$('app').innerHTML=out;save();if(!page)showMap()}
 $('app').addEventListener('input',save);draw()
 </script></html>
+
