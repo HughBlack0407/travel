@@ -25,7 +25,7 @@ footer{padding:23px 0 32px;margin-top:42px;border-top:1px solid #dce3dc;letter-s
 @media(prefers-reduced-motion:reduce){.art,.cta svg{transition:none}}
 </style></head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#106858"/><path fill="white" d="M17 4 14 14 5 19 9 9Z"/><circle cx="11" cy="12" r="2" fill="#106858"/></svg>沿途</div><span class=english>HUGH’S TRAVEL NOTES</span></header>
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#106858"/><path fill="white" d="M17 4 14 14 5 19 9 9Z"/><circle cx="11" cy="12" r="2" fill="#106858"/></svg>沿途</div><button id=spaceEntry>连接我的旅行空间</button></header>
 <main><div class=heading><h1>旅行目录</h1><span id=count></span></div><div id=library></div></main>
 <footer><span>沿途 · 旅行手册</span><span>HUGH</span></footer>
 <script>
@@ -48,4 +48,4 @@ for(const y of years){
  }
  section.append(grid);document.getElementById('library').append(section)
 }
-</script></body></html>
+</script><script src="./space-v1.js"></script></body></html>
