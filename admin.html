@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://yantu-trip-sync.pages.dev; base-uri 'none'; form-action 'none'"><title>沿途 · 管理员</title>
+<style>
+*{box-sizing:border-box}body{max-width:780px;margin:auto;padding:22px 5vw 80px;background:#f7f8f4;color:#173d37;font:15px/1.65 system-ui}header,.line{display:flex;gap:8px;align-items:center;justify-content:space-between}a{color:#11665b;text-decoration:none}header{border-bottom:1px solid #d8e2dd;padding-bottom:16px}section,dialog{margin:24px auto;background:white;padding:20px;border:0;border-radius:20px;color:inherit}dialog{margin:auto;width:min(94%,520px);max-height:85dvh}dialog::backdrop{background:#1237}#login{max-width:410px;margin:9vh auto}button,input,select{font:inherit;font-size:16px;border-radius:10px;padding:10px;border:1px solid #cedad3;min-width:0;color:inherit;background:white}input{width:100%;margin:6px 0 12px}button{cursor:pointer}button:disabled{opacity:.5}.primary{background:#11665b;color:white;border:0;padding:12px 18px}#login button{width:100%}p,small{color:#566f69}h1,h2{margin:0 0 12px}h2{font-size:18px}.line{flex-wrap:wrap;margin:8px 0}.line span{flex:1;min-width:96px}.line input{flex:1;margin:0}.line button,select{padding:6px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}#msg,#warn{color:#994617}#msg{position:sticky;top:0;background:#f7f8f4}#msg:not(:empty){padding:12px 0}footer{position:sticky;bottom:0;background:#f7f8f4;padding:12px 0}
+</style>
+<header><a href="./">‹ 沿途　/　旅行目录</a><button id=logout hidden>退出管理</button></header><div id=msg role=status>正在检查管理权限…</div>
+<section id=login hidden><h1 id=title>管理员登录</h1><p>管理秦皇岛的公开默认攻略。个人旅行空间的口令无法用于管理。</p>
+<form id=auth><label id=first hidden>一次性设置码<input id=setup type=password autocomplete=off></label><label>管理员密码<input id=pw type=password autocomplete=current-password required maxlength=256></label><label id=repeat hidden>再次输入密码<input id=again type=password autocomplete=new-password></label><button class=primary id=enter>进入管理</button></form></section>
+<main hidden id=editor><h1>秦皇岛</h1><p>正在编辑公开版本，草稿只保留在当前页面。登录有效期 30 分钟。请勿填写私人订单、真实住址或联系方式。</p><div id=fields></div><footer><button class=primary id=review>预览并发布</button></footer></main>
+<dialog id=preview><h2>确认公开以下内容？</h2><p>所有访客均可查看。已有私人修改不会被覆盖。</p><pre id=summary></pre><p id=warn role=status></p><div class=line><button id=cancel>返回编辑</button><button class=primary id=publish>发布为默认攻略</button></div></dialog>
+<script>
+if(self!==top)throw Error()
+const db=[
+['秦皇岛站',119.591872,39.965523],['老虎石海上公园·中海滩',119.489883,39.813067],['阿那亚西2门',119.307273,39.648583],['孤独图书馆',119.3231,39.6575],['阿那亚礼堂',119.322481,39.654939],['鸽子窝公园',119.526688,39.836216],['浅水湾浴场（野生动物园对面）',119.526607,39.85565],['西港花园公交站',119.618313,39.91441],['秦皇小巷',119.560985,39.911325],['老龙头景区',119.797255,39.968241],['山海关古城',119.762287,40.009984],['天下第一关',119.760042,40.01084],['金梦海湾浴场',119.544292,39.894544]]
+const initial=[[[0,'抵达'],[-1,'入住'],[1,'傍晚'],[-1,'返回']], [[-1,'出发'],[2,'11:30'],[3,'13:00',1],[4,'14:30',1],[2,'晚餐后',1],[-1,'返回']], [[-1,'出发'],[5,'06:40'],[-1,'休息'],[6,'14:00'],[-1,'返回']], [[-1,'退房'],[-2,'寄存'],[7,'13:00'],[8,'17:30'],[-2,'返回']], [[-2,'出发'],[9,'09:30'],[10,'12:00'],[11,'14:00',1],[-2,'返回']], [[-2,'出发'],[12,'09:00'],[-2,'取行李'],[0,'返程']]]
+let mode=1,page=0,d=-1,stays=['北戴河 · 鸽子窝','北戴河 · 鸽子窝','北戴河 · 鸽子窝','海港区 · 金梦海湾','海港区 · 金梦海湾'],cost=[2400,1200,1000,400,400,600],tasks=[['确认往返车票',false],['预约阿那亚入园',false],['查云量和景区开放时间',false],['带好手套、围巾和充电宝',false]]
+const seed={stays,cost,tasks:tasks.map(t=>t[0]),plan:initial.map(a=>a.map(([k,t,w])=>[k,t,w||0]))}
+const $=id=>document.getElementById(id),api='https://yantu-trip-sync.pages.dev'
+let token='',rev,doc,setup=false,relogin=false
+const notice=t=>$('msg').textContent=t
+async function call(path,body){
+ const r=await fetch(api+path,{method:body?'PUT':'GET',cache:'no-store',credentials:'omit',redirect:'error',headers:token?{Authorization:'Bearer '+token}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)})
+ if(!r.ok)throw Error(({401:'登录已过期，请重新登录。',403:'密码或设置码不正确。',400:'请核对填写内容，不能包含尖括号或空白项。',409:'公开版本已变化，请刷新后重新核对。',429:'尝试次数过多，请 10 分钟后再试。'})[r.status]||'服务暂时不可用，请稍后再试。')
+ return r.json()
+}
+function showLogin(){
+ $('login').hidden=false;$('editor').hidden=$('logout').hidden=true
+ $('first').hidden=$('repeat').hidden=!setup
+ $('title').textContent=setup?'首次设置管理员密码':'管理员登录'
+ $('enter').textContent=setup?'设置密码并进入':'进入管理'
+ $('pw').autocomplete=setup?'new-password':'current-password'
+ $('pw').placeholder=setup?'至少 16 位，请使用独立随机密码':'输入管理员密码'
+}
+call('/admin').then(r=>{setup=!r.configured;notice('');showLogin()}).catch(()=>notice('无法连接管理服务，请稍后刷新。'))
+$('auth').onsubmit=async e=>{
+ e.preventDefault()
+ const pw=$('pw').value
+ if(setup&&([...pw].length<16||pw.trim()!==pw||new Set(pw).size<6||pw!==$('again').value||!$('setup').value.trim()))return notice('请填写设置码，并两次输入相同的独立随机密码，至少 16 位。')
+ $('enter').disabled=true;notice('正在验证…')
+ try{
+ const bytes=s=>new TextEncoder().encode(s)
+ const key=await crypto.subtle.importKey('raw',bytes(pw),'PBKDF2',false,['deriveBits'])
+ const proof=Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',iterations:600000,hash:'SHA-256',salt:bytes('HughBlack0407/travel/admin/v1')},key,256)),x=>x.toString(16).padStart(2,'0')).join('')
+ token=(await call('/admin',{proof,setup:setup?$('setup').value.trim():''})).token
+ setup=false;$('auth').reset();showLogin()
+ if(!relogin){
+ const r=await call('/published');rev=r.rev;doc=r.data||structuredClone(seed);render()
+ }
+ $('login').hidden=true;$('editor').hidden=$('logout').hidden=false;notice('已登录 · 公开版本 '+rev)
+ }catch(e){notice(e.message)}finally{$('enter').disabled=false}
+}
+$('logout').onclick=async()=>{try{await call('/published',{logout:true})}finally{location.replace('./')}}
+const costs=['往返交通','住宿费','餐饮','市内交通','门票','其他'],dates=['12.30','12.31','01.01','01.02','01.03','01.04']
+const stop=x=>x[1]+' · '+(x[0]<0?'住宿点':db[x[0]][0])
+function el(parent,tag,text,fn){const n=document.createElement(tag);parent.append(n);if(text)n.textContent=text;if(fn)n.onclick=fn;return n}
+function render(){
+ const root=$('fields');root.replaceChildren()
+ function section(name){const box=el(root,'section');el(box,'h2',name);return box}
+ for(const [k,name] of [['stays','每晚住宿'],['cost','两人预算（元）'],['tasks','出发前清单']]){
+ const box=section(name)
+ doc[k].forEach((v,i)=>{
+ const l=el(box,'label');l.style.display='block';l.textContent=k==='cost'?costs[i]:k==='stays'?dates[i]:'事项 '+(i+1)
+ const input=el(l,'input');input.value=v;input.maxLength=120
+ if(k==='cost'){input.type='number';input.min=0}
+ input.oninput=()=>doc[k][i]=k==='cost'?input.valueAsNumber:input.value
+ if(k==='tasks')el(box,'button','移除此项',()=>{doc.tasks.splice(i,1);render()})
+ })
+ if(k==='tasks')el(box,'button','＋ 添加事项',()=>{doc.tasks.push('');render();Array.from(root.querySelectorAll('input')).at(-1).focus()})
+ }
+ doc.plan.forEach((day,j)=>{
+ const box=section(dates[j]+'　每日路线')
+ day.forEach((x,i)=>{
+ const l=el(box,'div');l.className='line';el(l,'span',stop(x))
+ const sel=el(l,'select');sel.add(new Option('驾车','0'));sel.add(new Option('步行','1'));sel.value=x[2];sel.onchange=()=>x[2]=+sel.value
+ el(l,'button','↑',()=>{day.splice(i-1,0,day.splice(i,1)[0]);render()}).disabled=!i
+ el(l,'button','↓',()=>{day.splice(i+1,0,day.splice(i,1)[0]);render()}).disabled=i===day.length-1
+ el(l,'button','移除',()=>{day.splice(i,1);render()}).disabled=day.length===1
+ })
+ el(box,'button','恢复当日原始路线',()=>{doc.plan[j]=structuredClone(seed.plan[j]);render()})
+ })
+}
+$('review').onclick=()=>{
+ if([...doc.stays,...doc.tasks].some(x=>!x.trim()||/[<>]/.test(x))||doc.tasks.length>80||doc.cost.some(x=>!Number.isFinite(x)||x<0||x>1e8))return notice('请检查住宿、清单和预算，不能留空或含尖括号，清单上限 80 项。')
+ $('summary').textContent=[doc.stays.map((x,i)=>dates[i]+'　'+x),doc.cost.map((x,i)=>costs[i]+'　¥'+x),['清单',...doc.tasks],doc.plan.map((a,i)=>dates[i]+'　'+a.map((x,j)=>(j?(x[2]?'步行至':'驾车至'):'')+stop(x)).join(' → '))].map(a=>a.join('\n')).join('\n\n')
+ $('warn').textContent='';$('preview').showModal()
+}
+$('cancel').onclick=()=>$('preview').close()
+$('publish').onclick=async()=>{
+ $('publish').disabled=true
+ try{rev=(await call('/published',{rev,data:doc})).rev;$('preview').close();notice('已发布版本 '+rev+'，访客重新打开攻略即可查看。')}
+ catch(e){$('warn').textContent=e.message;if(e.message.includes('过期')){token='';relogin=true;$('preview').close();showLogin();notice(e.message+' 草稿已保留。')}}
+ finally{$('publish').disabled=false}
+}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+</script></html>

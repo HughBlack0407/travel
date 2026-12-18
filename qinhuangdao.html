@@ -748,7 +748,8 @@ const space=window.YantuSpace||{root:'',open:()=>alert('请联网刷新页面后
 const tripId='qinhuangdao-20261230'
 const slot='yantu.v3.'+tripId+'.'+(space.root.slice(0,32)||'guest')
 const defaults=JSON.parse(JSON.stringify({stays,cost,tasks,plan,chosen}))
-try{const z=JSON.parse(localStorage.getItem(slot));if(z&&validTrip(z))({stays,cost,tasks,plan,chosen}=z)}catch{}
+let personal=false
+try{const z=JSON.parse(localStorage.getItem(slot));if(z&&validTrip(z)&&JSON.stringify(z)!==JSON.stringify(defaults)){personal=true;({stays,cost,tasks,plan,chosen}=z)}}catch{}
 function snapshot(){return JSON.parse(JSON.stringify({stays,cost,tasks,plan,chosen}))}
 const apiUrl='https://yantu-trip-sync.pages.dev/trip',linkSlot=slot+'.link',json=JSON.stringify
 let link=null,working=false,editClock=0,delaySync,conflict=false,localOK=true
@@ -764,6 +765,8 @@ function info(text,short){
 }
 function save(){
  const bytes=json(snapshot())
+ if(lastData===bytes&&!personal)return
+ personal=true
  try{localStorage.setItem(slot,bytes);localOK=true;$('saved').textContent='本机已保存'}
  catch{localOK=false;info('浏览器存储不可用，请先备份。','未存');return}
  if(lastData===bytes)return
@@ -826,7 +829,7 @@ function mergeTrip(base,here,remote){
  return {out,diff}
 }
 function applyData(merged,remote,r,here){
- if(json(merged)!==json(here)){
+ if(json(merged)!==json(here)){personal=true;
  localStorage.setItem(slot+'.backup',json(here))
  localStorage.setItem(slot,json(merged))
  ;({stays,cost,tasks,plan,chosen}=merged);lastData=json(merged);draw()
@@ -885,7 +888,21 @@ setInterval(()=>reconcile(),15000)
 window.addEventListener('online',()=>reconcile())
 document.addEventListener('visibilitychange',()=>reconcile())
 window.addEventListener('storage',e=>{if(e.key===linkSlot&&e.newValue===null)location.reload()})
-setTimeout(()=>reconcile(),100)
+async function loadPublic(){
+ if(personal||link?.rev)return
+ try{
+ const r=await fetch(apiUrl.replace('/trip','/published'),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
+ if(!r.ok)return
+ const {data}=await r.json()
+ if(!data||personal||link?.rev||working||editClock||conflict||document.activeElement?.matches('input,select,textarea'))return
+ const v={stays:data.stays,cost:data.cost,tasks:data.tasks.map(t=>[t,false]),plan:data.plan,chosen:{}}
+ if(!validTrip(v))return
+ Object.assign(defaults,structuredClone(v))
+ if(link)link.base=defaults
+ ;({stays,cost,tasks,plan,chosen}=v);lastData=json(v);draw()
+ }catch{}
+}
+loadPublic().finally(()=>reconcile())
 function openSync(){
 
  $('manual').open=false
