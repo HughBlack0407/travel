@@ -24,13 +24,14 @@ footer{padding:23px 0 32px;margin-top:42px;border-top:1px solid #dce3dc;letter-s
 @media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:19px 0}.heading{margin:35px 0 20px}.card,.card:only-child{padding:24px;min-height:clamp(410px,60svh,560px);border-radius:20px}.meta{font-size:12px;letter-spacing:.02em;gap:9px}.bottom{flex-direction:column;align-items:flex-start;gap:25px}.route{gap:7px;font-size:14px}.route i{width:12px}.cta{padding:11px 18px;font-size:14px}.place{font-size:11px}.english{font-size:11px}footer{margin-top:30px}.art{object-position:72% center}.shade{background:linear-gradient(0deg,#032734ef 0%,#08273166 36%,transparent 66%,#19393b55)}}
 @media(min-width:761px) and (max-width:1150px){.bottom{flex-direction:column;align-items:start;gap:20px}.card{padding:22px}.route{gap:5px;font-size:13px}.route i{width:9px}}.grid .bottom{flex-wrap:wrap;gap:18px}.grid .route{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.art,.cta svg{transition:none}}
-</style></head>
+@media(min-width:761px){.grid>.card:first-child:nth-last-child(3){grid-column:1/-1}.grid .route{font-size:14px;gap:7px}.grid .route i{width:12px}}</style></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#106858"/><path fill="white" d="M17 4 14 14 5 19 9 9Z"/><circle cx="11" cy="12" r="2" fill="#106858"/></svg>沿途</div><button id=spaceEntry>连接我的旅行空间</button></header>
 <main><div class=heading><h1>旅行目录</h1><span id=count></span></div><div id=library></div></main>
 <footer><span>沿途 · 旅行手册</span><a href="./admin.html" style="color:#106858;text-decoration:none;padding:10px 0">管理员登录 ↗</a></footer>
 <script>
 const trips=[
+ {city:'南京',english:'NANJING',start:'2026-12-30',end:'2027-01-04',places:['秦淮河','南京博物院','钟山','中华门'],cover:'nanjing-winter.svg',href:'nanjing.html'},
  {city:'北京',english:'BEIJING',start:'2026-12-30',end:'2027-01-04',places:['故宫东路','天坛','慕田峪长城','颐和园'],cover:'bj-winter-2.svg',href:'beijing.html'},
  {city:'秦皇岛',english:'QINHUANGDAO',start:'2026-12-30',end:'2027-01-04',places:['北戴河','阿那亚','海港区','山海关'],cover:'winter-coast.svg',href:'qinhuangdao.html'}
 ]
