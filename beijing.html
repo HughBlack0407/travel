@@ -735,12 +735,12 @@ function fold(){
 }
 function settings(){$('connectBtn').hidden=!!(!useLocal&&window.AMap?.Map);$('prefs').showModal()}
 const dates=['12.30','12.31','01.01','01.02','01.03','01.04'],colors=['#016957','#ae5126','#335ba6','#924878','#745421','#06798a']
-const titles=['前门 · 胡同里的第一顿饭','故宫东路 · 宫廷机械与珍宝','天坛 · 从祈年殿走到圜丘','什刹海 · 从鼓楼走到西海','颐和园 · 长廊与十七孔桥','东四 · 一顿早饭再出发']
+const titles=['前门 · 胡同里的第一顿饭','故宫东路 · 宫廷机械与珍宝','天坛 · 从祈年殿走到圜丘','慕田峪长城 · 缆车往返','颐和园 · 长廊与十七孔桥','东四 · 一顿早饭再出发']
 const notes=[
 '周三 · 五晚建议住崇文门地铁站附近，换乘 2、5 号线方便。放好行李，坐 2 号线到前门，沿鲜鱼口往西穿过前门大街，逛大栅栏。晚上到杨梅竹斜街附近吃铜锅涮肉。晚到就留在酒店附近吃饭。',
 '周四 · <b>12 月 24 日 20:00</b> 在「故宫博物院」小程序优先约上午票，勾选两馆。成人 40＋10＋10＝60 元，研究生按成人票。<a href="https://ticket.dpm.org.cn/" target="_blank" rel="noopener">官方票务 ↗</a><br><br>预留安检时间，从午门入，过太和门后向东，沿开放通道往奉先殿区域走。钟表馆留 75 分钟，挑一件带活动人偶的钟，看报时和动作如何配合。午饭就近简餐。<br><br>午后从皇极门一带看九龙壁，进入珍宝馆，沿宁寿宫区往北走到珍妃井。乾隆花园只在确认可进时加上。14:45 左右从神武门出，过街到景山南门，登万春亭看走过的东路。风大就省掉登山。<br><br>没约到大门票，改走北海公园南门、琼岛、北海东门，再去景山。跨年晚餐提前订在住处附近，回程先查地铁临时封站通知。',
 '周五 · 元旦睡晚一点，5 号线天坛东门站下。买淡季联票（成人 28 元），先看祈年殿，再沿丹陛桥向南，经皇穹宇走到圜丘。站在圜丘上回望，能看清刚走过的南北轴线。<a href="https://gygl.beijing.gov.cn/mlgy/mlgy_lsmy/201911/t20191129_733103.html" target="_blank" rel="noopener">公园票价 ↗</a><br><br>南门出，打车到天桥附近吃炙子烤肉。下午在天桥艺术中心附近喝咖啡。想看演出先核对当日场次，无票就回酒店休息。',
-'周六 · 2 号线到鼓楼大街，向南步行，看钟楼、鼓楼外观。中午在鼓楼西大街吃炸酱面，再从银锭桥沿后海北沿向西，走到宋庆龄故居外，最后到积水潭坐 2 号线回去。<br><br>如果银锭桥人多，直接沿鼓楼西大街去后海北沿。西海一段看风力决定，留在岸上走，不把冰场开放当成前提。',
+'周六 · <b>前一晚和出发前各查一次怀柔天气与景区公告。</b>大风、结冰、缆车停运或返程车没落实，就改去古建馆。<a target="_blank" rel="noopener" href="https://www.mutianyugreatwall.com/cndetailcon3449">冬季公告 ↗</a><br><br><b>07:00 出门</b>　崇文门乘 2 号线到前门，按订单找直通车集合点。建议订 8 点左右出发、15 点左右返程的往返班次。时间是计划，元旦班次、站点以车票为准。<br><br><b>10:00 到景区</b>　先确认返程停车场，再坐摆渡车，选去 14 号敌楼的封闭式缆车往返，别买成另一侧的索道滑道票。<br><br><b>10:45 上城</b>　从 14 号沿西线走到 16 号，回望沿山脊起伏的城墙。台阶干燥、风小且现场开放才继续到 18 号。最晚 12:15 折返，原路回 14 号坐缆车下山。<br><br><b>13:30 午饭</b>　山下吃热饭，提前半小时到返程集合点。景区及缆车冬季常规 08:00–17:30，临时调整以现场为准。地图只标交通节点，城墙上按敌楼号走。',
 '周日 · 2 号线宣武门换 4 号线，到西苑站步行去东宫门。先看仁寿殿外观，沿湖往西走长廊，在排云门附近休息。体力好再另购票登佛香阁，台阶结冰就跳过。<br><br>午餐带点热饮和干粮。下午沿原路折回东堤，经过知春亭去铜牛，从岸边拍十七孔桥。15:30 前到桥头，不等特定光线。大风天在长廊折返，从东宫门出。<a href="https://yllhj.beijing.gov.cn/ztxx/kpjd/202312/t20231222_3508035.shtml" target="_blank" rel="noopener">开放时间 ↗</a>',
 '周一 · 退房寄存后乘 5 号线到张自忠路，沿东四北大街往南，吃烧饼夹肉配豆腐脑。挑一条胡同慢走，到东四站坐 5 号线回去取行李。<br><br>早班车或航班直接取消散步。先查酒店到实际车站或机场的路程，另留安检、候车或值机时间。']
 const db=[['前门地铁站',116.39794,39.90019],['鲜鱼口',116.3988,39.89598],['大栅栏商业街',116.3946,39.8954],['杨梅竹斜街',116.3918,39.8957],
@@ -749,8 +749,22 @@ const db=[['前门地铁站',116.39794,39.90019],['鲜鱼口',116.3988,39.89598]
 ['北京钟楼',116.39598,39.9419],['北京鼓楼',116.396,39.9408],['银锭桥',116.39345,39.9371],['宋庆龄故居门前',116.3824,39.9418],['什刹海西海',116.3738,39.9449],['积水潭地铁站',116.3731,39.9486],
 ['颐和园东宫门',116.2819,39.9984],['仁寿殿',116.2804,39.9989],['长廊·排云门',116.273,39.9983],['知春亭',116.2795,39.9957],['颐和园铜牛',116.2788,39.9919],['十七孔桥',116.2761,39.9906],['颐和园新建宫门',116.2812,39.9912],
 ['张自忠路地铁站',116.417,39.9337],['东四四条',116.4201,39.9274],['东四地铁站',116.4175,39.9244]]
+db.push(['前门·直通车集合区',116.39794,39.90019],['慕田峪长城游客服务中心',116.559,40.416],['慕田峪长城·14号敌楼附近',116.555,40.432],['慕田峪返程集合区',116.559,40.416],['天桥地铁站',116.3987,39.882],['北京古代建筑博物馆',116.3914,39.8787],['先农坛·庆成宫',116.395,39.8776],['虎坊桥地铁站',116.3846,39.8895])
+const wall=[[-1,'出发'],[32,'07:40',0],[33,'10:00',0],[34,'10:45',1],[35,'14:30',1],[-1,'返回']]
+const museum=[[-1,'出发'],[36,'09:10',0],[37,'09:30',1],[38,'11:30',1],[39,'13:00',0],[-1,'返回']]
+const museumNote='周六 · <b>先确认预约，再取消直通车。</b> 提前通过「北京古代建筑博物馆」公众号核对元旦余票和退改规则。成人 15 元，常规 09:00–17:00，16:30 停止入馆。<a href="https://www.bjxntgjg.cn/" target="_blank" rel="noopener">馆方公告 ↗</a><br><br><b>09:10 天桥站</b>　从崇文门坐 2 号线到前门换 8 号线，天桥站 D 口向西走约 500 米，找东经路 21 号先农坛北门。<br><br><b>09:30 太岁殿</b>　先看古建筑展里的木构模型，弄清斗拱怎样托住屋檐，再抬头看隆福寺藻井，找一找层层楼阁上方的星图。<br><br><b>11:30 先农坛</b>　天气允许就去看皇帝亲耕的耤田和庆成宫，想想昨天在天坛看到的祈谷仪式，与今天的亲耕有什么关系。风雪大就只看室内展。<br><br><b>13:00 虎坊桥</b>　打车去附近吃砂锅或涮肉，下午回住处休息，给明天的颐和园留体力。'
 const initial=[[[0,'15:30'],[1,'16:00'],[2,'16:40'],[3,'17:30']],[[4,'09:00'],[5,'10:00'],[6,'12:15'],[7,'14:15'],[8,'14:45'],[9,'15:30']],[[10,'10:00'],[11,'10:30'],[12,'11:40'],[13,'12:10'],[14,'12:40'],[15,'13:15']],[[16,'10:00'],[17,'10:30'],[18,'12:30'],[19,'13:30'],[20,'14:30'],[21,'15:30']],[[22,'09:30'],[23,'09:45'],[24,'11:00'],[25,'14:00'],[26,'14:50'],[27,'15:15'],[28,'16:00']],[[29,'08:30'],[30,'09:30'],[31,'10:10']]].map((a,j)=>[[-1,j===0?'入住':j===5?'退房':'出发'],...a.map(([k,t],i)=>[k,t,i&&k!==15?1:0]),[-1,j===5?'取行李':'返回']])
-let mode=1,page=0,d=-1,stays=Array(5).fill('崇文门站附近'),cost=[0,2000,1440,300,260,200],tasks=['12 月 24 日 20:00 约 12 月 31 日故宫上午票、钟表馆、珍宝馆','核对故宫临展、开放区域与入场路线，带预约证件原件','确认五晚住宿和往返时间，填写实际交通费','提前订跨年晚餐，查地铁临时调整','在「畅游公园」核对天坛联票、景山和颐和园开放公告','出门前查风力，备手套、防滑鞋、保温杯和充电宝'].map(s=>[s,false])
+initial[3]=wall
+const day4Title=titles[3],day4Note=notes[3]
+function switchDay4(){
+ const alt=plan[3].some(x=>x[0]>=36)
+ if(json(plan[3])!==json(alt?museum:wall)&&!confirm('切换会替换 1 月 2 日调整过的站点，继续吗？'))return
+ plan[3]=JSON.parse(json(alt?wall:museum))
+ if(cost[3]===(alt?300:500))cost[3]=alt?500:300
+ if(cost[4]===(alt?290:660))cost[4]=alt?660:290
+ draw()
+}
+let mode=1,page=0,d=-1,stays=Array(5).fill('崇文门站附近'),cost=[0,2000,1440,500,660,200],tasks=['核对慕田峪直通车往返时间、退改规则及古建馆预约余票','1 月 1 日晚和次晨查怀柔风雪、结冰与缆车公告','12 月 24 日 20:00 约 12 月 31 日故宫上午票、钟表馆、珍宝馆','核对故宫临展、开放区域与入场路线，带预约证件原件','确认五晚住宿和往返时间，填写实际交通费','提前订跨年晚餐，查地铁临时调整','在「畅游公园」核对天坛联票、景山和颐和园开放公告','出门前查风力，备手套、防滑鞋、保温杯和充电宝'].map(s=>[s,false])
 const $=x=>document.getElementById(x),money=()=>cost.reduce((a,b)=>a+b,0),esc=x=>x.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const buttons=(arr,n,key)=>arr.map((t,i)=>'<button class="'+(i===n?'on':'')+'" onclick="'+key+'='+i+';draw()">'+t+'</button>').join('')
 let plan=JSON.parse(JSON.stringify(initial)),chosen={},m,seq=0,busy=false,marks=[],layers=[],active=[],cache={},stats={}
@@ -925,7 +939,7 @@ function readTrip(){
  }catch{$('feedback').textContent='无法识别，请重新复制完整的北京行程码。'}
 }
 function validTrip(v){
- return Array.isArray(v.stays)&&v.stays.length===5&&v.stays.every(x=>typeof x==='string')&&Array.isArray(v.cost)&&v.cost.length===6&&v.cost.every(x=>Number.isFinite(x)&&x>=0)&&Array.isArray(v.tasks)&&v.tasks.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='boolean')&&Array.isArray(v.plan)&&v.plan.length===6&&v.plan.every((a,j)=>Array.isArray(a)&&a.length>0&&a.length<=initial[j].length&&a.every(x=>Array.isArray(x)&&initial[j].some(y=>y[0]===x[0]&&y[1]===x[1])&&[undefined,0,1].includes(x[2])))&&v.chosen&&typeof v.chosen==='object'&&!Array.isArray(v.chosen)&&Object.values(v.chosen).every(x=>Array.isArray(x)&&typeof x[2]==='string'&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[0]>115&&x[0]<118&&x[1]>38&&x[1]<42)
+ return Array.isArray(v.stays)&&v.stays.length===5&&v.stays.every(x=>typeof x==='string')&&Array.isArray(v.cost)&&v.cost.length===6&&v.cost.every(x=>Number.isFinite(x)&&x>=0)&&Array.isArray(v.tasks)&&v.tasks.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='boolean')&&Array.isArray(v.plan)&&v.plan.length===6&&v.plan.every((a,j)=>Array.isArray(a)&&a.length>0&&a.length<=(j===3?8:initial[j].length)&&a.every(x=>Array.isArray(x)&&(j===3?[...wall,...museum,...[[16,'10:00'],[17,'10:30'],[18,'12:30'],[19,'13:30'],[20,'14:30'],[21,'15:30']]]:initial[j]).some(y=>y[0]===x[0]&&y[1]===x[1])&&[undefined,0,1].includes(x[2])))&&v.chosen&&typeof v.chosen==='object'&&!Array.isArray(v.chosen)&&Object.values(v.chosen).every(x=>Array.isArray(x)&&typeof x[2]==='string'&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[0]>115&&x[0]<118&&x[1]>38&&x[1]<42)
 }
 function review(data){
  if(!validTrip(data))throw Error()
@@ -1043,7 +1057,7 @@ let z=ga?new AMap.Marker({map:m,position:[x,y],title:p.s,offset:new AMap.Pixel(-
 z.on('click',()=>{if(d<0&&!p.h){d=p.j;draw()}else focusAt(i)});return z})
 fit()
 message((ga?'高德地图':'备用地图 · 参考位置')+'　/　'+(d<0?'点击日期查看当天路线':'点击站名放大定位')+(active.some(p=>p.approx)?'　·　宿为区域参考点':''))
-if(ga&&d>=0){const version=seq;route(version).catch(()=>{if(version===seq)message("部分路线暂不可用，仍可切换日期")})}
+if(ga&&d>=0&&d!==3){const version=seq;route(version).catch(()=>{if(version===seq)message("部分路线暂不可用，仍可切换日期")})}
 }
 async function route(n){
 let km=0,sec=0,bad=0
@@ -1063,9 +1077,14 @@ $('total').textContent=(bad?'已算路段':'全日交通')+'约 '+(km/1000).toFi
 }
 function stop(p,i){
 let movable=!p.h
-return '<div class=stop>'+(i?'<div class=segment><select aria-label="到达方式" onchange="plan[d]['+i+'][2]=+this.value;draw()"><option value=0>驾车</option><option value=1 '+(p.w?'selected':'')+'>步行</option></select> <span class=details id=leg'+i+'></span></div>':'')+'<div class=row><button onclick="focusAt('+i+')">'+(i+1)+' · '+(p.h?esc(p.t)+' · ':'')+esc(p.s)+'</button><a class=mini target=_blank rel=noreferrer href="https://uri.amap.com/marker?position='+p.loc.slice(0,2).join(',')+'&name='+encodeURIComponent(p.s)+'">高德↗</a></div><details><summary>'+esc(p.t)+'　·　调整</summary><div class=details>'+(p.approx?'区域估算':esc(p.loc[2]||'参考点'))+' '+p.loc.slice(0,2).join(', ')+'</div><input id=q'+i+' value="'+esc(p.s)+'"><button onclick="pick('+i+')">高德查找入口</button><div id=pick'+i+'></div><button onclick="delete chosen[active['+i+'].s];draw()">恢复定位</button>'+(movable?((i>1?'<button onclick="change('+i+',-1)">上移</button>':'')+(i<active.length-2?'<button onclick="change('+i+',1)">下移</button>':'')+'<button onclick="change('+i+',0)">移除</button>'):'')+'</details></div>'}
+return '<div class=stop>'+(i&&d!==3?'<div class=segment><select aria-label="到达方式" onchange="plan[d]['+i+'][2]=+this.value;draw()"><option value=0>驾车</option><option value=1 '+(p.w?'selected':'')+'>步行</option></select> <span class=details id=leg'+i+'></span></div>':'')+'<div class=row><button onclick="focusAt('+i+')">'+(i+1)+' · '+(p.h?esc(p.t)+' · ':'')+esc(p.s)+'</button><a class=mini target=_blank rel=noreferrer href="https://uri.amap.com/marker?position='+p.loc.slice(0,2).join(',')+'&name='+encodeURIComponent(p.s)+'">高德↗</a></div><details><summary>'+esc(p.t)+'　·　调整</summary><div class=details>'+(p.approx?'区域估算':esc(p.loc[2]||'参考点'))+' '+p.loc.slice(0,2).join(', ')+'</div><input id=q'+i+' value="'+esc(p.s)+'"><button onclick="pick('+i+')">高德查找入口</button><div id=pick'+i+'></div><button onclick="delete chosen[active['+i+'].s];draw()">恢复定位</button>'+(movable?((i>1?'<button onclick="change('+i+',-1)">上移</button>':'')+(i<active.length-2?'<button onclick="change('+i+',1)">下移</button>':'')+'<button onclick="change('+i+',0)">移除</button>'):'')+'</details></div>'}
 
 function draw(){
+if(plan[3].some(x=>x[0]>=16&&x[0]<=21))plan[3]=JSON.parse(json(wall))
+const alt=plan[3].some(x=>x[0]>=36)
+titles[3]=alt?'先农坛 · 北京古代建筑博物馆':day4Title
+notes[3]=alt?museumNote:day4Note
+const swap=d===3?'<button class="solid" style="width:100%;margin:8px 0" onclick="switchDay4()">'+(alt?'切回主线 · 慕田峪长城':'切换备选 · 北京古代建筑博物馆')+'</button>':''
 Object.setPrototypeOf(chosen,null)
 seq++
 const previous=m
@@ -1084,11 +1103,11 @@ if(!page){
 let groups=plan.map((day,j)=>day.map((x,i)=>point(j,x,i)))
 active=d<0?groups.flat().filter((p,i,all)=>all.findIndex(v=>v.s===p.s)===i):groups[d]
 let opts=['全程',...dates].map((v,i)=>'<button style="--c:'+(colors[i-1]||'#192e3e')+'" class="'+(d===i-1?'on':'')+'" onclick="d='+(i-1)+';draw()">'+v+'</button>').join('')
-let panel=d<0?groups.map((g,j)=>'<button class=summary style="--c:'+colors[j]+'" onclick="d='+j+';draw()">'+photo(j)+'<div class=desc><em>DAY 0'+(j+1)+'　/　'+dates[j]+'</em><b>'+titles[j]+'</b><span>'+g.filter(p=>!p.h).map(p=>esc(p.s)).join(' · ')+'</span><span class=sleep>'+(j===5?'出发 · ':'夜宿 · ')+esc(nightName(Math.min(j,4)))+'</span></div><div class=chev>›</div></button>').join(''):'<img referrerpolicy="no-referrer" alt="" class=cover src="'+photos[d]+'" onerror="this.remove()"><h2>'+titles[d]+'</h2><p>'+notes[d]+'</p><p>市区按上文乘地铁。下方驾车时间仅供打车参考，园内以现场路标为准。</p><div id=total></div>'+active.map(stop).join('')+'<button class=mini onclick="plan[d]=JSON.parse(JSON.stringify(initial[d]));draw()">恢复当天安排</button>'
+let panel=d<0?groups.map((g,j)=>'<button class=summary style="--c:'+colors[j]+'" onclick="d='+j+';draw()">'+photo(j)+'<div class=desc><em>DAY 0'+(j+1)+'　/　'+dates[j]+'</em><b>'+titles[j]+'</b><span>'+g.filter(p=>!p.h).map(p=>esc(p.s)).join(' · ')+'</span><span class=sleep>'+(j===5?'出发 · ':'夜宿 · ')+esc(nightName(Math.min(j,4)))+'</span></div><div class=chev>›</div></button>').join(''):'<img referrerpolicy="no-referrer" alt="" class=cover src="'+photos[d]+'" onerror="this.remove()"><h2>'+titles[d]+'</h2>'+swap+'<p>'+notes[d]+'</p><p>地图点位仅供参考，按正文交通建议出行。园内以现场路标为准。</p><div id=total></div>'+active.map(stop).join('')+'<button class=mini onclick="plan[d]=JSON.parse(JSON.stringify(d===3&&plan[3].some(x=>x[0]>=36)?museum:initial[d]));draw()">恢复当天安排</button>'
 out=map()+'<div class=tools><button onclick="fit()">◎　全览</button><button onclick="settings()">地图设置</button></div><section class=sheet><div class=sheetTop><div class=row><div><h1>北京</h1><div class=eyebrow>2026.12.30 — 2027.01.04　·　6 天 5 晚</div></div><button class=fold id=fold onclick="fold()">收起</button></div><div class=days>'+opts+'</div></div><div class=scroll>'+panel+'</div></section>'
 }
 if(page===1)out+=lodging()
-if(page===2)out+='<div class=split><div><span class=tag>TRIP BUDGET / CNY</span><h2>两人总预算</h2><p>按双人同住一间、每晚 400 元估算，餐饮每人每天 120 元。往返交通待填，所有金额均可改。</p><p class=money id=sum>¥ '+money().toLocaleString()+'</p>人均 ¥ <b id=avg>'+(money()/2).toLocaleString()+'</b></div><div class=panel>'+['往返交通','住宿','餐饮','市内交通','景点门票','其他'].map((t,i)=>'<label class=line>'+t+'<input type=number min=0 value="'+cost[i]+'" oninput="cost['+i+']=Math.max(0,+this.value);if(+this.value<0)this.value=0;document.getElementById(\'sum\').textContent=\'¥ \'+money().toLocaleString();document.getElementById(\'avg\').textContent=(money()/2).toLocaleString()"></label>').join('')+'</div></div>'
+if(page===2)out+='<div class=split><div><span class=tag>TRIP BUDGET / CNY</span><h2>两人总预算</h2><p>按双人同住一间、每晚 400 元估算，餐饮每人每天 120 元。往返北京交通待填。1 月 2 日两人按长城门票、摆渡及缆车共约 400 元，直通车暂留 200 元。切到古建馆按两张成人票 30 元估算。已自定义的金额请自行核对。</p><p class=money id=sum>¥ '+money().toLocaleString()+'</p>人均 ¥ <b id=avg>'+(money()/2).toLocaleString()+'</b></div><div class=panel>'+['往返交通','住宿','餐饮','市内交通','景点门票','其他'].map((t,i)=>'<label class=line>'+t+'<input type=number min=0 value="'+cost[i]+'" oninput="cost['+i+']=Math.max(0,+this.value);if(+this.value<0)this.value=0;document.getElementById(\'sum\').textContent=\'¥ \'+money().toLocaleString();document.getElementById(\'avg\').textContent=(money()/2).toLocaleString()"></label>').join('')+'</div></div>'
 if(page===3)out+='<div style="max-width:660px;margin:20px auto">'+list()+'</div>'
 $('app').innerHTML=out;save();if(!page){try{showMap()}catch{if((!useLocal&&window.AMap?.Map)){useLocal=true;draw()}else message('请重新打开地图')}}}
 $('app').addEventListener('input',save);draw();connect();window.addEventListener('online',()=>{if(!useLocal)connect()})
