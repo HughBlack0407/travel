@@ -22,6 +22,7 @@ header{padding:25px 0;border-bottom:1px solid #dce3dc}.brand{font-weight:700;fon
 .card:not(:only-child) .cta{font-size:0;gap:0;padding:13px}.card:not(:only-child) h3{font-size:40px}
 footer{padding:23px 0 32px;margin-top:42px;border-top:1px solid #dce3dc;letter-spacing:.06em}
 @media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:19px 0}.heading{margin:35px 0 20px}.card,.card:only-child{padding:24px;min-height:clamp(410px,60svh,560px);border-radius:20px}.meta{font-size:12px;letter-spacing:.02em;gap:9px}.bottom{flex-direction:column;align-items:flex-start;gap:25px}.route{gap:7px;font-size:14px}.route i{width:12px}.cta{padding:11px 18px;font-size:14px}.place{font-size:11px}.english{font-size:11px}footer{margin-top:30px}.art{object-position:72% center}.shade{background:linear-gradient(0deg,#032734ef 0%,#08273166 36%,transparent 66%,#19393b55)}}
+@media(min-width:761px) and (max-width:1150px){.bottom{flex-direction:column;align-items:start;gap:20px}.card{padding:22px}.route{gap:5px;font-size:13px}.route i{width:9px}}.grid .bottom{flex-wrap:wrap;gap:18px}.grid .route{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.art,.cta svg{transition:none}}
 </style></head>
 <body>
@@ -30,6 +31,7 @@ footer{padding:23px 0 32px;margin-top:42px;border-top:1px solid #dce3dc;letter-s
 <footer><span>沿途 · 旅行手册</span><a href="./admin.html" style="color:#106858;text-decoration:none;padding:10px 0">管理员登录 ↗</a></footer>
 <script>
 const trips=[
+ {city:'北京',english:'BEIJING',start:'2026-12-30',end:'2027-01-04',places:['故宫东路','天坛','什刹海','颐和园'],cover:'bj-winter-2.svg',href:'beijing.html'},
  {city:'秦皇岛',english:'QINHUANGDAO',start:'2026-12-30',end:'2027-01-04',places:['北戴河','阿那亚','海港区','山海关'],cover:'winter-coast.svg',href:'qinhuangdao.html'}
 ]
 trips.sort((a,b)=>b.start.localeCompare(a.start))
